@@ -1,0 +1,42 @@
+[gd_scene load_steps=8 format=3 uid="uid://bp65olbuja7i1"]
+
+[ext_resource type="Texture2D" uid="uid://cho3shol3rky2" path="res://addons/godot-rapier2d/Radial2D.svg" id="1_qhix0"]
+[ext_resource type="Script" uid="uid://jjt7e3ahh1k0" path="res://Misc/Explossion/explossion_effect.gd" id="2_6ydtf"]
+
+[sub_resource type="Gradient" id="Gradient_6ydtf"]
+offsets = PackedFloat32Array(0, 0.37931034, 0.6475096)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.8007663, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_06yva"]
+gradient = SubResource("Gradient_6ydtf")
+
+[sub_resource type="Curve" id="Curve_qwdsk"]
+_data = [Vector2(0.38327524, 1), 0.0, 0.22332403, 0, 0, Vector2(0.6829268, 0.5914286), -2.3143413, -2.3143413, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_f6okg"]
+curve = SubResource("Curve_qwdsk")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_lencp"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 25.0
+inherit_velocity_ratio = 1.0
+direction = Vector3(1, -1, 0)
+spread = 180.0
+initial_velocity_min = 104.619995
+initial_velocity_max = 104.619995
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_f6okg")
+color_ramp = SubResource("GradientTexture1D_06yva")
+
+[node name="GPUParticles2D" type="GPUParticles2D"]
+emitting = false
+amount = 50
+texture = ExtResource("1_qhix0")
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_lencp")
+script = ExtResource("2_6ydtf")
+
+[connection signal="finished" from="." to="." method="_on_finished"]

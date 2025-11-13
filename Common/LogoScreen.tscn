@@ -1,0 +1,130 @@
+[gd_scene load_steps=14 format=3 uid="uid://cux8puduvhj5m"]
+
+[ext_resource type="Script" uid="uid://baf57hm75eylc" path="res://common/logo_screen.gd" id="1_ammw1"]
+[ext_resource type="Texture2D" uid="uid://58t0x6e5od8v" path="res://Assets/Textures/UI/MkoBlaze.png" id="2_y8ydf"]
+[ext_resource type="Texture2D" uid="uid://cho3shol3rky2" path="res://addons/godot-rapier2d/Radial2D.svg" id="3_6dyui"]
+
+[sub_resource type="Curve" id="Curve_w1evi"]
+_data = [Vector2(0.36094674, 1), 0.0, 0.035282083, 0, 0, Vector2(0.75147927, 0.33704573), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_rg8vd"]
+curve = SubResource("Curve_w1evi")
+
+[sub_resource type="Curve" id="Curve_bnuf3"]
+_limits = [-360.0, 360.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_1g3xe"]
+curve = SubResource("Curve_bnuf3")
+
+[sub_resource type="Gradient" id="Gradient_6nx6p"]
+offsets = PackedFloat32Array(0, 0.32371795, 0.4775641, 0.67628205, 0.75641024, 0.82371795)
+colors = PackedColorArray(0.7607843, 0.22745098, 0.1882353, 1, 0.72156864, 0.20784314, 0.17254902, 1, 1, 1, 1, 1, 0.6726677, 0.19729704, 0.16407314, 1, 1, 1, 1, 1, 0.84313726, 0.30980393, 0.27058825, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_gf53j"]
+gradient = SubResource("Gradient_6nx6p")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_4e75h"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(1, 14.21, 1)
+emission_shape = 3
+emission_box_extents = Vector3(2460, 6.075, 1)
+angle_min = -894.0
+angle_max = 720.0
+angle_curve = SubResource("CurveTexture_1g3xe")
+inherit_velocity_ratio = 0.105
+velocity_pivot = Vector3(0, -500, 0)
+direction = Vector3(1, 29.43, 0)
+spread = 30.0
+flatness = 0.352
+initial_velocity_max = 319.28
+gravity = Vector3(0, -260, 0)
+linear_accel_min = -12.240002
+linear_accel_max = 11.699998
+scale_max = 2.0
+scale_over_velocity_min = 29.26
+scale_over_velocity_max = 29.26
+color_ramp = SubResource("GradientTexture1D_gf53j")
+alpha_curve = SubResource("CurveTexture_rg8vd")
+
+[sub_resource type="Animation" id="Animation_vqpn1"]
+resource_name = "Logo"
+length = 10.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.49, 8.6, 9.866667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_w1evi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rg8vd"]
+_data = {
+&"Logo": SubResource("Animation_vqpn1"),
+&"RESET": SubResource("Animation_w1evi")
+}
+
+[node name="CanvasLayer" type="CanvasLayer"]
+script = ExtResource("1_ammw1")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TextureRect" type="TextureRect" parent="."]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.45542097, 0.45542097)
+pivot_offset = Vector2(956.82806, 590.98206)
+texture = ExtResource("2_y8ydf")
+stretch_mode = 3
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="TextureRect"]
+position = Vector2(937.44366, 1166.3134)
+scale = Vector2(0.5990142, 0.5990142)
+texture = ExtResource("3_6dyui")
+process_material = SubResource("ParticleProcessMaterial_4e75h")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_rg8vd")
+}
+autoplay = "Logo"
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

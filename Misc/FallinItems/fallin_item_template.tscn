@@ -1,0 +1,42 @@
+[gd_scene load_steps=5 format=3 uid="uid://ytw6hl2kfkh5"]
+
+[ext_resource type="Texture2D" uid="uid://buqtsc8uw2m5y" path="res://Assets/Textures/Templates.svg" id="1_svgic"]
+[ext_resource type="Script" uid="uid://83sw6jm8pi7r" path="res://Scripts/misc/fallin_item.gd" id="1_umdx5"]
+[ext_resource type="PackedScene" uid="uid://bp65olbuja7i1" path="res://Misc/Explossion/ExplossionEffect.tscn" id="2_dfnj1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_umdx5"]
+radius = 34.058773
+
+[node name="FallinItem" type="RigidBody2D"]
+collision_layer = 2
+collision_mask = 2
+gravity_scale = 7.4
+script = ExtResource("1_umdx5")
+explosion_scene = ExtResource("2_dfnj1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.2420392, 0.2420392)
+texture = ExtResource("1_svgic")
+region_enabled = true
+region_rect = Rect2(54, 38, 258, 258)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_umdx5")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_umdx5")
+
+[node name="Label" type="Label" parent="."]
+visible = false
+modulate = Color(0, 0, 0, 1)
+offset_left = -4.0
+offset_top = -11.0
+offset_right = 36.0
+offset_bottom = 12.0
+text = "1"
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_body_entered"]

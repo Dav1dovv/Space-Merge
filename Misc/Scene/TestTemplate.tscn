@@ -1,0 +1,121 @@
+[gd_scene load_steps=10 format=3 uid="uid://dll3kj6g85s2n"]
+
+[ext_resource type="Script" uid="uid://bmoeobilgm83j" path="res://Scripts/GameManager.gd" id="1_uuhud"]
+[ext_resource type="Shader" uid="uid://by36g2irqurnu" path="res://Assets/Shaders/Starfield1.gdshader" id="2_5si0b"]
+[ext_resource type="Shader" uid="uid://dbwindvsujyym" path="res://Assets/Shaders/Edge Shader.gdshader" id="2_dsln2"]
+[ext_resource type="Texture2D" uid="uid://buqtsc8uw2m5y" path="res://Assets/Textures/Templates.svg" id="2_ue3jb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3bsc7"]
+shader = ExtResource("2_5si0b")
+shader_parameter/horizontalMovement = 0.1
+shader_parameter/verticalMovement = 0.10000003129252022
+shader_parameter/frequencyStar = 0.00999999977648
+shader_parameter/sizeStar = 60.0
+shader_parameter/brightnessStar = 2.0
+shader_parameter/shineFrequencyStar = 5.0
+shader_parameter/transparencyStar = 0.68999998457712
+shader_parameter/starIterations = 5
+shader_parameter/frequencyBgStar = 0.99499999021657
+shader_parameter/shineFrequencyBgStar = 1.0
+shader_parameter/transparencyBgStar = 0.5999999865888
+shader_parameter/colorBackground = Color(0.05, 0.04, 0.2, 1)
+shader_parameter/transparencyBackground = 0.06999999843536
+shader_parameter/seed = 29.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ue3jb"]
+size = Vector2(79, 681)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dsln2"]
+size = Vector2(79, 1367)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5si0b"]
+shader = ExtResource("2_dsln2")
+shader_parameter/border_width = 0.01
+shader_parameter/blur = 0.001
+shader_parameter/corner_radius = 0.05
+shader_parameter/dash_length = 0.1
+shader_parameter/dash_gap = 0.07
+shader_parameter/speed = 0.01
+shader_parameter/border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dsln2"]
+atlas = ExtResource("2_ue3jb")
+region = Rect2(54, 38, 258, 258)
+
+[node name="game_manager" type="Node2D"]
+script = ExtResource("1_uuhud")
+metadata/_custom_type_script = "uid://bmoeobilgm83j"
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_3bsc7")
+offset_left = -114.0
+offset_top = -124.0
+offset_right = 1254.0
+offset_bottom = 857.0
+color = Color(0.020704791, 0, 0.34484503, 1)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-29.5, 330.5)
+shape = SubResource("RectangleShape2D_ue3jb")
+debug_color = Color(0.9859801, 0, 0.33301884, 0.41960785)
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+position = Vector2(1212, 0)
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(-29.5, 330.5)
+shape = SubResource("RectangleShape2D_ue3jb")
+debug_color = Color(0.9859801, 0, 0.33301884, 0.41960785)
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="."]
+position = Vector2(248, 645)
+rotation = -1.5707964
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3"]
+position = Vector2(-29.5, 330.50003)
+shape = SubResource("RectangleShape2D_dsln2")
+debug_color = Color(0.9859801, 0, 0.33301884, 0.41960785)
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_5si0b")
+offset_top = 66.0
+offset_right = 1149.0
+offset_bottom = 640.0
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 1.4819999999999998
+autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+offset_left = 23.0
+offset_top = 14.0
+offset_right = 87.0
+offset_bottom = 37.0
+text = "SCORE : "
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -84.0
+offset_top = 12.0
+offset_right = -44.0
+offset_bottom = 52.0
+grow_horizontal = 0
+texture = SubResource("AtlasTexture_dsln2")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/TextureRect"]
+layout_mode = 0
+offset_top = 47.0
+offset_right = 40.0
+offset_bottom = 70.0
+
+[connection signal="timeout" from="Timer" to="." method="_spawn_fruit"]
